@@ -4,7 +4,6 @@
     pkgs,
     ...
   }: {
-    imports = [(self.lib.muncherUserBindMounts "oclarkin")];
     users.users."oclarkin" = {
       isNormalUser = true;
       description = "Owen Clarkin";

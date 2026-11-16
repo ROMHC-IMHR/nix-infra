@@ -4,7 +4,6 @@
     pkgs,
     ...
   }: {
-    imports = [(self.lib.muncherUserBindMounts "kerry")];
     users.users.kerry = {
       extraGroups = ["networkmanager" "wheel"];
       uid = 1000;
