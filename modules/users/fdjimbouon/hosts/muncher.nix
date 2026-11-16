@@ -10,7 +10,6 @@
       uid = self.lib.constants.uids.fdjimbouon;
       packages = with pkgs; [uv];
     };
-    imports = [(self.lib.muncherUserBindMounts "fdjimbouon")];
   };
   deployments.nixosModules.fdjimbouon-muncher = ["muncher"];
 }
