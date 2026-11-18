@@ -13,50 +13,51 @@
       "zvachon"
     ] (username:
       lib.nameValuePair (username + "-muncher") ({config, ...}: let
-        user = config.users.users."${username}";
+        home = "/home/${username}";
+        inherit (config.users.users."${username}") group;
       in {
         disko.devices.disk.muncher-ssd = {
-          content.partitions.data.content.content.subvolumes."@uservol-${user.name}" = {
-            mountpoint = user.home;
+          content.partitions.data.content.content.subvolumes."@uservol-${username}" = {
+            mountpoint = home;
             mountOptions = ["compress=zstd" "noatime"];
           };
         };
         disko.devices.disk.muncher-hdd = {
-          content.partitions.data.content.content.subvolumes."@uservol-${user.name}" = {
-            mountpoint = "${user.home}/extra";
+          content.partitions.data.content.content.subvolumes."@uservol-${username}" = {
+            mountpoint = "${home}/extra";
             mountOptions = ["compress=zstd" "noatime"];
           };
         };
         systemd.tmpfiles.settings."home-snapshots" = {
-          "${user.home}".d = {
-            user = user.name;
-            group = user.group;
+          "${home}".d = {
+            user = username;
+            inherit group;
             mode = "0700";
           };
-          "${user.home}/.cache".v = {
-            user = user.name;
-            group = user.group;
+          "${home}/.cache".v = {
+            user = username;
+            inherit group;
             mode = "0700";
           };
-          "${user.home}/.snapshots".v = {
+          "${home}/.snapshots".v = {
             user = "root";
             group = "root";
             mode = "0750";
           };
-          "${user.home}/extra".d = {
-            user = user.name;
-            group = user.group;
+          "${home}/extra".d = {
+            user = username;
+            inherit group;
             mode = "0700";
           };
-          "${user.home}/extra/.snapshots".v = {
+          "${home}/extra/.snapshots".v = {
             user = "root";
             group = "root";
             mode = "0750";
           };
         };
-        services.snapper.configs."${user.name}-extra" = {
-          SUBVOLUME = "${user.home}/extra";
-          ALLOW_USERS = [user.name];
+        services.snapper.configs."${username}-extra" = {
+          SUBVOLUME = "${home}/extra";
+          ALLOW_USERS = [username];
           SYNC_ACL = true;
           TIMELINE_CREATE = true;
           TIMELINE_CLEANUP = true;
@@ -70,9 +71,9 @@
           NUMBER_LIMIT = 20;
           NUMBER_LIMIT_IMPORTANT = 10;
         };
-        services.snapper.configs."${user.name}-home" = {
-          SUBVOLUME = user.home;
-          ALLOW_USERS = [user.name];
+        services.snapper.configs."${username}-home" = {
+          SUBVOLUME = home;
+          ALLOW_USERS = [username];
           SYNC_ACL = true;
           TIMELINE_CREATE = true;
           TIMELINE_CLEANUP = true;
