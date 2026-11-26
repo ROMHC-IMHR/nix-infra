@@ -36,13 +36,28 @@
         message = "users.users.${name}.uid must be set explicitly; otherwise the slice drop-in becomes user-.slice and applies to every user.";
       })
       restrictedUsers;
-    systemd.slices = lib.listToAttrs (map (
-        name:
-          lib.nameValuePair "user-${toString (uidOf name)}" {
-            overrideStrategy = "asDropin";
-            inherit sliceConfig;
-          }
-      )
-      restrictedUsers);
+    systemd.slices =
+      {
+        user = {
+          overrideStrategy = "asDropin";
+          sliceConfig.CPUWeight = 50;
+        };
+        system = {
+          overrideStrategy = "asDropin";
+          sliceConfig.MemoryLow = "24G";
+        };
+        machine = {
+          overrideStrategy = "asDropin";
+          sliceConfig.MemoryLow = "24G";
+        };
+      }
+      // lib.listToAttrs (map (
+          name:
+            lib.nameValuePair "user-${toString (uidOf name)}" {
+              overrideStrategy = "asDropin";
+              inherit sliceConfig;
+            }
+        )
+        restrictedUsers);
   };
 }
