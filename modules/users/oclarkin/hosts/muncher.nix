@@ -4,11 +4,11 @@
     pkgs,
     ...
   }: {
-    users.users."oclarkin" = {
+    users.users.oclarkin = {
       isNormalUser = true;
       description = "Owen Clarkin";
       uid = self.lib.constants.uids.oclarkin;
-      packages = with pkgs; [uv];
+      extraGroups = ["networkmanager" "wheel"];
     };
   };
   deployments.nixosModules.oclarkin-muncher = ["muncher"];
