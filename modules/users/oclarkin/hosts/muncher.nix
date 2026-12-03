@@ -5,8 +5,6 @@
     ...
   }: {
     users.users.oclarkin = {
-      isNormalUser = true;
-      description = "Owen Clarkin";
       uid = self.lib.constants.uids.oclarkin;
       extraGroups = ["networkmanager" "wheel"];
     };
