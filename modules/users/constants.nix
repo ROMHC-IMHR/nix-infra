@@ -12,5 +12,6 @@
     ycatal = 1002;
     zkaminsky = 1008;
     zvachon = 1011;
+    asibahi = 1012;
   };
 }

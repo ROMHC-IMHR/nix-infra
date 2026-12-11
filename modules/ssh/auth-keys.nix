@@ -7,6 +7,7 @@
     lib.genAttrs [
       "kerry"
       "abarton"
+      "asibahi"
       "chonderich"
       "fdjimbouon"
       "kkeskin"
