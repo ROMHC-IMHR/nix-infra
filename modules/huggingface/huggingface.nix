@@ -5,21 +5,19 @@
         "scruncher"
         "muncher"
       ] (host: {config, ...}: let
-        kerry = config.users.users.kerry;
+        asibahi = config.users.users.asibahi;
       in {
         sops.secrets.hfToken = {
-          path = "${kerry.home}/.cache/huggingface/token";
+          path = "${asibahi.home}/.cache/huggingface/token";
           sopsFile = ./secrets/${host}/token;
           format = "binary";
-          owner = "kerry";
+          owner = "asibahi";
           mode = "0400";
-          # TODO: set HF_TOKEN_PATH instead in a wrapped hf-hub drv
-          #TODO: should be a system concern, not deployed to a specific user?
         };
       });
     homeModules.huggingface = {pkgs, ...}: {
       home.packages = [pkgs.python3Packages.huggingface-hub];
     };
   };
-  deployments.homeModules.huggingface = ["kerry-scruncher"];
+  deployments.homeModules.huggingface = ["asibahi-scruncher"];
 }
