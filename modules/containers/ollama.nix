@@ -117,6 +117,7 @@
     systemd = {
       tmpfiles.rules = [
         "d ${ollamaDataDir} 0755 ollama ollama -"
+        "d ${ollamaDataDir}/models 0755 ollama ollama -"
       ];
     };
     users = {

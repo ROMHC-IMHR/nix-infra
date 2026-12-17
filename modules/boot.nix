@@ -29,6 +29,7 @@
     ];
     lanzaboote = [
       "scruncher"
+      "muncher"
     ];
   };
 }
