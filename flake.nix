@@ -8,10 +8,6 @@
     };
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
-    kc-nix-infra = {
-      url = "github:KerryCerqueira/nix-infra";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -52,7 +48,6 @@
       systems = ["x86_64-linux"];
       imports = [
         inputs.home-manager.flakeModules.home-manager
-        inputs.kc-nix-infra.flakeModules.lib
         (inputs.import-tree ./modules)
       ];
     };

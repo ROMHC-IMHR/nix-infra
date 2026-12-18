@@ -1,9 +1,9 @@
 {self, ...}: {
-  flake.nixosModules.abarton-muncher = {
-    users.users."abarton" = {
-      uid = self.lib.constants.uids.abarton;
+  flake.nixosModules.asibahi-muncher = {
+    users.users."asibahi" = {
+      uid = self.lib.constants.uids.asibahi;
       extraGroups = ["networkmanager" "wheel"];
     };
   };
-  deployments.nixosModules.abarton-muncher = ["muncher"];
+  deployments.nixosModules.asibahi-muncher = ["muncher"];
 }

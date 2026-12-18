@@ -12,10 +12,6 @@
       };
     };
     homeModules.kerry = {pkgs, ...}: {
-      imports = with inputs.kc-nix-infra.homeModules; [
-        neovim
-        terminal
-      ];
       programs.home-manager.enable = true;
       home.packages = [pkgs.uv];
     };
